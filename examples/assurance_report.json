@@ -1,0 +1,82 @@
+{
+  "batches": [
+    {
+      "batch_id": "c01174782aabbfa80a3dddd6758a0a0e6527bcf97eb29d32458aca30cbbb66c5",
+      "source_name": "batch-a.csv",
+      "input_rows": 3,
+      "accepted_rows": 2,
+      "rejected_rows": 1,
+      "staged": 3,
+      "staged_accepted": 2,
+      "staged_quarantined": 1,
+      "canonical": 2,
+      "missing_reasons": 0,
+      "missing_facts": 0,
+      "quarantined_facts": 0,
+      "accepted_with_reasons": 0
+    },
+    {
+      "batch_id": "17cd1a08375fa0bb3c9b696c4b17cd9e36e2d248640cca0978a3aa9543880f05",
+      "source_name": "batch-b.csv",
+      "input_rows": 4,
+      "accepted_rows": 2,
+      "rejected_rows": 2,
+      "staged": 4,
+      "staged_accepted": 2,
+      "staged_quarantined": 2,
+      "canonical": 2,
+      "missing_reasons": 0,
+      "missing_facts": 0,
+      "quarantined_facts": 0,
+      "accepted_with_reasons": 0
+    },
+    {
+      "batch_id": "b73ebd5ae16a4c5aaf03553122fca35a17677299cddcd02b0fa1b4d9e6b49011",
+      "source_name": "batch-empty.csv",
+      "input_rows": 0,
+      "accepted_rows": 0,
+      "rejected_rows": 0,
+      "staged": 0,
+      "staged_accepted": 0,
+      "staged_quarantined": 0,
+      "canonical": 0,
+      "missing_reasons": 0,
+      "missing_facts": 0,
+      "quarantined_facts": 0,
+      "accepted_with_reasons": 0
+    }
+  ],
+  "totals": {
+    "input_rows": 7,
+    "staged": 7,
+    "accepted_rows": 4,
+    "rejected_rows": 3,
+    "canonical": 4
+  },
+  "accepted_by_currency": [
+    {
+      "currency": "INR",
+      "accepted_records": 2,
+      "accepted_minor": 200025
+    },
+    {
+      "currency": "USD",
+      "accepted_records": 2,
+      "accepted_minor": 7500
+    }
+  ],
+  "state": "PASS",
+  "anomalies": [],
+  "synthetic": true,
+  "identical_replays": 3,
+  "rule_counts": [
+    {
+      "rule_code": "DUPLICATE_CANONICAL",
+      "count": 1
+    },
+    {
+      "rule_code": "INVALID_AMOUNT",
+      "count": 2
+    }
+  ]
+}
