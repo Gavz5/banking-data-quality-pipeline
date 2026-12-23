@@ -25,10 +25,13 @@ def open_db(path):
 
 
 def decode(raw_bytes):
-    reader=csv.DictReader(io.StringIO(raw_bytes.decode("utf-8-sig")))
+    reader=csv.DictReader(io.StringIO(raw_bytes.decode("utf-8-sig")), strict=True)
     if reader.fieldnames is None or len(set(reader.fieldnames))!=len(reader.fieldnames) or not set(FIELDS).issubset(reader.fieldnames):
         raise ValueError("Missing or duplicate required CSV headers")
-    rows=list(reader)
+    try:
+        rows=list(reader)
+    except csv.Error as exc:
+        raise ValueError("Malformed CSV quoting") from exc
     if any(None in row or any(row[k] is None for k in FIELDS) for row in rows):
         raise ValueError("Malformed CSV row: incorrect number of columns")
     return rows
@@ -59,7 +62,7 @@ def evaluate(row, counts, existing):
         dt=datetime.fromisoformat(data["posted_at"].replace("Z","+00:00"))
         if dt.tzinfo is None: raise ValueError
         posted=dt.astimezone(timezone.utc).isoformat()
-    except ValueError:
+    except (ValueError,OverflowError):
         errors.append("INVALID_TIMESTAMP")
     amount_minor=None
     try:
