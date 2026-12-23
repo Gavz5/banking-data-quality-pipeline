@@ -1,0 +1,19 @@
+{
+  "batch_id": "60d22cd7edae5eefe39a0441742a65bac7e96cf6ca6018ecf8bda56d4960c8cd",
+  "source_name": "public_retail.csv",
+  "input_rows": 500,
+  "accepted": 491,
+  "quarantined": 9,
+  "replayed": false,
+  "quality_pass_rate_pct": 98.2,
+  "identical_batch_replay_blocked": true,
+  "canonical_rows_after_replay": 491,
+  "quarantine_rules": [
+    {
+      "rule_code": "INVALID_AMOUNT",
+      "row_count": 9
+    }
+  ],
+  "source_sha256": "41ce25317a0dc85970ebc94c029ab4434a92e7dd6c77494afdf0b604b332918d",
+  "scope": "Real retail line amounts; synthetic account, channel and source-system placeholders. No actual bank records."
+}
