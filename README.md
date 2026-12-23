@@ -46,3 +46,10 @@ Outputs: `batch_summary.json`, `quality_rules.csv`, `quarantine.csv` and `qualit
 | Idempotency | Identical file contents are recognized and do not create another batch |
 
 See [operating runbook](docs/runbook.md) for review workflow and limitations. The demo deliberately includes failure cases. Rule thresholds and permissible values are illustrative governance decisions; real implementation requires data owners, secure storage, access control and retention policies.
+## Multi-batch controls and failure assurance
+
+`python assurance.py --out output/assurance_report.json` reproduces two independent fictional extracts and an empty extract, three identical replays and cross-table reconciliation of staging, canonical records, quarantine reasons and currency totals.
+
+**Result:** 7 source rows, 4 accepted, 3 quarantined, 3 replayed extracts without duplication. Ten local tests passed, including injected rollback, independent concurrent connections and detection of tampered counters or missing reasons.
+
+[Assurance runbook and control evidence](docs/assurance.md) · [Machine-readable results](examples/assurance_report.json)
