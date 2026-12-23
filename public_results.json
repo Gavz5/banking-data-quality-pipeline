@@ -14,6 +14,8 @@
       "row_count": 9
     }
   ],
+  "independent_field_value_checks": 491,
+  "lineage_and_value_control_state": "PASS",
   "source_sha256": "41ce25317a0dc85970ebc94c029ab4434a92e7dd6c77494afdf0b604b332918d",
   "scope": "Real retail line amounts; synthetic account, channel and source-system placeholders. No actual bank records."
 }
