@@ -1,10 +1,19 @@
 # Banking Data Quality Pipeline
 
+## Public-data / public-reference case study (23 December 2026)
+
+The new public-data study runs all 500 retail lines through the SQLite staging and quality controls. It accepted 491, quarantined 9 for nonpositive/invalid amounts under this illustrative positive-payment policy, and confirmed that identical replay left 491 canonical records. Reversals are legitimate business events; the quarantine does not establish errors or fraud. **Account token, channel and source system are simulated placeholders**, not observed bank fields. The stable line ID is derived from sample order; repeated invoice IDs are not treated as duplicate line items.
+
+Reproduce: `python public_study.py`; verify: `python -m unittest discover -v`. Inspect the [published result](public_results.json) and [runner](public_study.py). 
+**Public data attribution:** Daqing Chen (2015), [Online Retail, UCI Machine Learning Repository](https://doi.org/10.24432/C5BW33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted from the first 500 rows as provided by the [public CSV mirror (pinned blob commit available via its history)](https://github.com/rkharwar-nv/dataset_analysis/blob/main/samples/uci-online-retail-sample.csv), blob SHA `de8181d2977a9ab3b0dc1c48352abb9db4a95075`. Source invoice/customer identifiers replaced with sequential aliases; descriptions and stock codes removed; country names converted to alpha-2 codes; 1 December 2010 UK-local timestamps assumed GMT; quantity and unit price retained. This is a sample obtained via a mirror, not independently compared row-by-row with the original XLSX. The adapted `public_retail.csv` checksum is recorded in the result. No employer, university or confidential records are included. The source-data license applies to the adapted CSV, separately from any code license.
+
+
+
 A reproducible, SQL-backed banking data quality case study for the **data governance, compliance analytics, operations risk and data engineering** roles that require defensible controls across source systems.
 
-The pipeline ingests fictional transaction records, stores raw staging records intact, validates them, quarantines failed records without guessing, and writes verified rows into a canonical SQLite table. Every ingestion has a SHA-256 checksum, counts and reason-level evidence. Replaying the same file returns the existing batch rather than duplicating transactions.
+The pipeline ingests transaction-shaped records, stores raw staging records intact, validates them, quarantines failed records without guessing, and writes verified rows into a canonical SQLite table. Every ingestion has a SHA-256 checksum, counts and reason-level evidence. Replaying the same file returns the existing batch rather than duplicating transactions.
 
-**All data is fictional.** This is an independent reference implementation, not a bank's production system or a representation of regulated customer data.
+**The original controlled demo uses fictional inputs; the public-data study below uses adapted retail records.** This is an independent reference implementation, not a bank's production system or a representation of regulated customer data.
 
 ## Architecture
 
