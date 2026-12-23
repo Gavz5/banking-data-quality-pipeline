@@ -67,6 +67,7 @@
   ],
   "state": "PASS",
   "anomalies": [],
+  "field_value_checks": 4,
   "synthetic": true,
   "identical_replays": 3,
   "rule_counts": [
