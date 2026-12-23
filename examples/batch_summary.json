@@ -1,0 +1,9 @@
+{
+  "batch_id": "6d5db1a5f97a0bfd3fb3beca2cf46ca10972499bfe0088d5726dbc1cb3bc1100",
+  "source_name": "demo_transactions.csv",
+  "input_rows": 12,
+  "accepted": 5,
+  "quarantined": 7,
+  "replayed": false,
+  "quality_pass_rate_pct": 41.67
+}
