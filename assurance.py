@@ -5,6 +5,8 @@ import io
 import json
 import tempfile
 from collections import Counter
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from pipeline import FIELDS, ingest, open_db
 
@@ -66,6 +68,21 @@ def reconcile(conn):
                                           "quarantined_facts", "accepted_with_reasons")))
         if not valid:
             anomalies.append({"batch_id": row["batch_id"], "reason": "DISPOSITION_OR_LINEAGE_MISMATCH"})
+    checked = 0
+    for r in conn.execute("""SELECT t.*, s.raw_json FROM transaction_fact t
+              JOIN staging_raw s ON t.batch_id=s.batch_id AND t.row_number=s.row_number"""):
+        checked += 1
+        try:
+            raw = json.loads(r["raw_json"])
+            expected = (raw["transaction_id"].strip(), raw["account_token"].strip(),
+                datetime.fromisoformat(raw["posted_at"].strip().replace("Z","+00:00")).astimezone(timezone.utc).isoformat(),
+                Decimal(raw["amount"].strip())*100, raw["currency"].strip().upper(),
+                raw["channel"].strip().upper(), raw["source_system"].strip().upper())
+            actual = tuple(r[k] for k in ("transaction_id","account_token","posted_at","amount_minor","currency","channel","source_system"))
+            if expected != actual:
+                raise ValueError("Field mismatch")
+        except (ValueError, TypeError, KeyError, AttributeError, InvalidOperation, OverflowError):
+            anomalies.append({"batch_id":r["batch_id"],"row_number":r["row_number"],"reason":"RAW_CANONICAL_VALUE_MISMATCH"})
     totals = {k: sum(r[k] for r in summaries) for k in
               ("input_rows", "staged", "accepted_rows", "rejected_rows", "canonical")}
     # Never sum heterogeneous currencies together.
@@ -75,7 +92,7 @@ def reconcile(conn):
     for f in conn.execute("PRAGMA foreign_key_check"):
         anomalies.append({"reason": "FOREIGN_KEY_FAILURE", "table": f[0]})
     return dict(batches=summaries, totals=totals, accepted_by_currency=currency_totals,
-                state="PASS" if not anomalies else "FAIL", anomalies=anomalies)
+                state="PASS" if not anomalies else "FAIL", anomalies=anomalies, field_value_checks=checked)
 
 
 def run():
