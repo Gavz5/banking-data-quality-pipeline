@@ -1,5 +1,9 @@
 # Banking Data Quality Pipeline
 
+## Technical review (24 December 2026)
+
+Added independent field-level staging-to-canonical comparisons and stricter parsing, beyond count and replay checks. **16 local tests passed.** Read the [technical review](docs/technical_review.md) for verified results, failure cases, reproduction steps and limitations.
+
 ## Public-data / public-reference case study (23 December 2026)
 
 The new public-data study runs all 500 retail lines through the SQLite staging and quality controls. It accepted 491, quarantined 9 for nonpositive/invalid amounts under this illustrative positive-payment policy, and confirmed that identical replay left 491 canonical records. Reversals are legitimate business events; the quarantine does not establish errors or fraud. **Account token, channel and source system are simulated placeholders**, not observed bank fields. The stable line ID is derived from sample order; repeated invoice IDs are not treated as duplicate line items.
@@ -20,7 +24,7 @@ The pipeline ingests transaction-shaped records, stores raw staging records inta
 ```mermaid
 flowchart LR
  A[Synthetic CSV] --> B[Batch identity + checksum]
- B --> C[Immutable raw staging]
+ B --> C[Raw staging snapshot]
  C --> D[Quality rules]
  D --> E[Validated canonical records]
  D --> F[Quarantine + reason codes]
@@ -59,6 +63,6 @@ See [operating runbook](docs/runbook.md) for review workflow and limitations. Th
 
 `python assurance.py --out output/assurance_report.json` reproduces two independent fictional extracts and an empty extract, three identical replays and cross-table reconciliation of staging, canonical records, quarantine reasons and currency totals.
 
-**Result:** 7 source rows, 4 accepted, 3 quarantined, 3 replayed extracts without duplication. Ten local tests passed, including injected rollback, independent concurrent connections and detection of tampered counters or missing reasons.
+**Result:** 7 source rows, 4 accepted, 3 quarantined, 3 replayed extracts without duplication. Regression checks include injected rollback, independent concurrent connections and detection of tampered counters or missing reasons.
 
 [Assurance runbook and control evidence](docs/assurance.md) · [Machine-readable results](examples/assurance_report.json)
