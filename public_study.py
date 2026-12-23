@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from pipeline import FIELDS, open_db, ingest, reports
+from assurance import reconcile
 
 SOURCE = Path(__file__).with_name("public_retail.csv")
 
@@ -29,6 +30,9 @@ def run():
             result["identical_batch_replay_blocked"] = replay2
             result["canonical_rows_after_replay"] = db.execute("SELECT COUNT(*) FROM transaction_fact").fetchone()[0]
             result["quarantine_rules"] = [dict(x) for x in db.execute("SELECT rule_code,row_count FROM batch_rule_metrics")]
+            control=reconcile(db)
+            result["independent_field_value_checks"]=control["field_value_checks"]
+            result["lineage_and_value_control_state"]=control["state"]
         finally:
             db.close()
     result["source_sha256"] = hashlib.sha256(raw).hexdigest()
